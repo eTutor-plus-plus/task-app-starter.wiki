@@ -1,0 +1,31 @@
+Task apps must provide RESTful API endpoints that are used to create, update, and delete tasks and tasks groups and to submit tasks for evaluation.
+
+Task apps may require authentication using an API key. API keys are sent in the `X-API-KEY` HTTP header.
+It is recommended that Task-App clients can be assigned one or more of the following roles:
+
+* __CRUD__: Create, read, update, and delete tasks and task groups.
+* __SUBMIT__: Submit submissions
+* __READ_SUBMISSION__: Read persisted submissions
+
+The description of the API endpoints can be found at https://etutor-plus-plus.github.io/task-app-starter/api.html.
+The OpenAPI specification, from which the documentation is generated can be found at https://github.com/eTutor-plus-plus/task-app-starter/blob/main/openapi.yaml.
+
+The following table briefly describes the endpoints:
+
+| Method   | Endpoint               | Description                                                                                                                                                                                                                                                                                                                                        |
+|----------|------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `GET`    | `/api/taskGroup/{id}`  | Returns the task group type specific data of the requested task group.                                                                                                                                                                                                                                                                             |
+| `POST`   | `/api/taskGroup/{id}`  | Creates a new task group with the specified identifier. The task-app may return an automatically generated description. This description will be used if the user did not enter a description.                                                                                                                                                     |
+| `PUT`    | `/api/taskGroup/{id}`  | Updates the specified task group. The task-app may return an automatically generated description. This description will be used if the user did not enter a description.                                                                                                                                                                           |
+| `DELETE` | `/api/taskGroup/{id}`  | Deletes the specified task group.                                                                                                                                                                                                                                                                                                                  |
+| `GET`    | `/api/task/{id}`       | Returns the task type specific data of the requested task.                                                                                                                                                                                                                                                                                         |
+| `POST`   | `/api/task/{id}`       | Creates a new task with the specified identifier. The task-app may return an automatically generated description, points and difficulty. This description will be used if the user did not enter a description. If the task-app returns points, the existing points will be overridden with the provided one. The same applies for the difficulty. |
+| `PUT`    | `/api/task/{id}`       | Updates the specified task. The task-app may return an automatically generated description, points and difficulty. This description will be used if the user did not enter a description. If the task-app returns points, the existing points will be overridden with the provided one. The same applies for the difficulty.                       |
+| `DELETE` | `/api/task/{id}`       | Deletes the specified task.                                                                                                                                                                                                                                                                                                                        |
+| `GET`    | `/api/submission`      | Returns a paged (and optionally filtered) list of submissions. This might be used e.g. for plagiarism checking.                                                                                                                                                                                                                                    |
+| `GET`    | `/api/submission/{id}` | Returns the evaluation result of the requested submission. A timeout may be specified in the header in order to specify how long to wait at maximum for the result to be available.                                                                                                                                                                |
+| `POST`   | `/api/submission/{id}` | Submits a new solution. A solution can be submitted to run in background. In this case only the submission identifier will be returned and the result can later be retrieved from the GET endpoint. In the other case the evaluation runs synchronously and the evaluation result is returned.                                                     |
+| `GET`   | `/actuator` | Provides information about supported application health endpoints. |
+| `GET`   | `/actuator/health` | Provides information about application health. |
+| `GET`   | `/actuator/logfile` | Provides the application log file. This endpoint is _optional_. |
+| `GET`   | `/actuator/info` | Provides build- and runtime-information about the app. This endpoint is _optional_. |
