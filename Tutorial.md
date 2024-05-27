@@ -78,3 +78,7 @@ Execute the following steps to adjust the template to your needs:
 * Create a custom evaluation service.
 
 For information on how to customize the task-administration UI for this task type, please refer to the [task-administration-ui](https://github.com/eTutor-plus-plus/task-administration-ui/blob/main/README.md).
+
+## Evaluation
+
+The result of an evaluation has to be a `GradingDto` (or if using other programming languages, then follow the structure of this DTO). The result must contain the maximum achievable points (`maxPoints`) and the actually achieved points (`points`). Based on these two values, Moodle will calculate the achieved percentage and then sets the points accordingly. The `generalFeedback` should provide, as the name suggests, a short and general feedback, i.e. if the solution is correct or incorrect. The result may also contain a list of `CriterionDto` objects, that further details the feedback. A criterion consits of a `name`, a `feedback` (the feedback regarding the criterion, may contain HTML) and a `passed`-flag indicating whether the criterion has been satisifed. Furthermore, a criterion can have `points`. These are just for information and not used for grading.
